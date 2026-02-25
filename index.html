@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Relatórios - Orgatur & Eleata</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="container py-4">
+        <header class="mb-4 d-flex justify-content-between align-items-center">
+            <h1>Painel de Relatórios</h1>
+            <div class="d-flex gap-2">
+                <select id="select-year" class="form-select"></select>
+                <select id="select-month" class="form-select"></select>
+                <button id="btn-refresh" class="btn btn-primary">Gerar Relatório</button>
+            </div>
+        </header>
+
+        <!-- Configuration Accordion -->
+        <div class="accordion mb-4" id="configAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseConfig">
+                        Configurações e Conexão
+                    </button>
+                </h2>
+                <div id="collapseConfig" class="accordion-collapse collapse" data-bs-parent="#configAccordion">
+                    <div class="accordion-body">
+                        <div class="mb-3">
+                            <label class="form-label">Google API Key</label>
+                            <input type="password" id="api-key" class="form-control" placeholder="Insira sua API Key">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Client ID (OAuth2)</label>
+                            <input type="text" id="client-id" class="form-control" placeholder="Insira seu Client ID">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">IDs das Planilhas (JSON: {"2025": "ID_AQUI", "2024": "OUTRO_ID"})</label>
+                            <textarea id="spreadsheet-ids" class="form-control" rows="3">{"2025": ""}</textarea>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button id="btn-save-config" class="btn btn-secondary btn-sm">Salvar Configurações</button>
+                            <button id="btn-auth" class="btn btn-outline-danger btn-sm">Conectar com Google Drive</button>
+                            <span id="auth-status" class="badge bg-secondary align-self-center">Desconectado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs mb-4" id="reportTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="orgatur-tab" data-bs-toggle="tab" data-bs-target="#orgatur" type="button" role="tab">ORGATUR</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="eleata-tab" data-bs-toggle="tab" data-bs-target="#eleata" type="button" role="tab">ELEATA</button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="reportTabsContent">
+            <!-- ORGATUR SECTION -->
+            <div class="tab-pane fade show active" id="orgatur" role="tabpanel">
+                <div class="report-section">
+                    <h3>Relatório ORGATUR</h3>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5 class="text-center">PAX por ROTEIRO</h5>
+                            <div class="chart-container">
+                                <canvas id="chart-orgatur-pax-roteiro"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 class="text-center">FATURAMENTO por ROTEIRO</h5>
+                            <div class="chart-container">
+                                <canvas id="chart-orgatur-faturamento-roteiro"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 class="text-center">PAX por INGRESSO</h5>
+                            <div class="chart-container">
+                                <canvas id="chart-orgatur-pax-ingresso"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h4>MÉDIA POR PASSEIO</h4>
+                        <div id="table-orgatur-media" class="table-container">
+                            <!-- Table will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ELEATA SECTION -->
+            <div class="tab-pane fade" id="eleata" role="tabpanel">
+                <div class="report-section">
+                    <h3>Relatório ELEATA</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="text-center">PAX por ROTEIRO</h5>
+                            <div class="chart-container">
+                                <canvas id="chart-eleata-pax-roteiro"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-center">RECEITA por ROTEIRO</h5>
+                            <div class="chart-container">
+                                <canvas id="chart-eleata-receita-roteiro"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h4>MÉDIA POR PASSEIO</h4>
+                        <div id="table-eleata-media" class="table-container">
+                            <!-- Table will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+    <script async defer src="https://accounts.google.com/gsi/client" onload="gisLoaded()"></script>
+    <script src="script.js"></script>
+</body>
+</html>
